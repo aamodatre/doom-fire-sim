@@ -142,8 +142,8 @@ def doom_update2(canvas:np.ndarray, source_heat:int, update_freq:int = 1) -> np.
 
 def fire_frame(frame,canvas, source_heat, update_freq = 1):
     # canvas.set_data(fire_update(canvas.get_array(), source_heat, update_freq))
-    canvas.set_data(doom_update1(canvas.get_array(), source_heat, update_freq))
-    # canvas.set_data(doom_update2(canvas.get_array(), source_heat, update_freq))
+    # canvas.set_data(doom_update1(canvas.get_array(), source_heat, update_freq))
+    canvas.set_data(doom_update2(canvas.get_array(), source_heat, update_freq))
     
     return canvas
 
