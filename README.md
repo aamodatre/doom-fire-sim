@@ -42,9 +42,9 @@ Unlike the sequential model, the vectorized version preferentially preserves hig
 
 Interestingly, at smaller canvas sizes the two models can appear visually similar, while their distinct evolution rules become more apparent on larger canvases. Differences in scattering distributions and update order may also contribute to this behaviour.
 
-| Vectorized model | Sequential model |
-| --- | --- |
-| ![Vectorized flames on the larger canvas](figures/doom_fire_fps30.0_s36_L400_d1.gif) | ![Sequential flames on the larger canvas](figures/doom_fire_fps30.0_s36_L400_d2.gif) |
+| Vectorized model                                                                     | Sequential model                                                                     |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| <img src="figures/doom_fire_fps30.0_s36_L400_d1.gif" alt="Vectorized flames on the larger canvas" width="440"> | <img src="figures/doom_fire_fps30.0_s36_L400_d2.gif" alt="Sequential flames on the larger canvas" width="440"> |
 
 ## 4. A small numerical comparison
 
