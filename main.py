@@ -45,7 +45,7 @@ def doom_update1(canvas:np.ndarray, source_heat = int, update_freq:int = 1) -> n
     
     # update parameters
     dx = 1
-    di = 4
+    di = 1
 
     for _ in range(update_freq):
         # use np.indices to track scattering
@@ -151,12 +151,12 @@ def fire_main():
 
     # simulation parameters
     time = 1000
-    length = 125
+    length = 400
     breadth = 2*length
-    source_heat = 37
+    source_heat = 36
     update_freq = 1
     fps = 30/update_freq           # speed of the flame
-    dpi = 150
+    dpi = 125
 
     # plotting parameters
     # fig, ax = plt.subplots(1, 1, figsize = (8,4), constrained_layout = True)
@@ -185,12 +185,9 @@ def fire_main():
 if __name__ == "__main__":
     fire_main()
 
-
 # good parameters 
 # sh = 10/12/15, di = 1
 # sh = 25, di = 2
 # sh = 37, di = 4
 
-
 # 1. 30-15-125
-# 2. 
