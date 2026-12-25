@@ -14,7 +14,7 @@ The initial model (`fire_update()`) is based on three physical approximations:
 
 While inspired by physical processes, these rules neither conserve thermal energy nor solve a fluid-flow equation. Cooling is stochastically modelled to approximate exponential decay, i.e., hotter cells have a higher propensity to lose heat than their cooler counterparts. In this implementation, the cooling probability is proportional to intensity up to a maximum of one, beyond which the decay is deterministic. Cooling and upward propagation are treated independently.
 
-<!-- Insert GIF of fire_update() here. -->
+![Heat rising with a horizontal drift](https://media.githubusercontent.com/media/aamodatre/doom-fire-sim/main/figures/doom_fire_fps25.0_s10_L64.gif)
 
 In suitable simulation regimes, this model produces convincing pixelated flames, though it diverges significantly from the more captivating and irregular flame structures characteristic of DOOM.
 
@@ -24,7 +24,7 @@ An apparent shortcoming of the first model is its global wind bias: translating 
 
 The implementation is vectorized and updates the canvas synchronously. When multiple cells scatter into the same destination, the highest incoming intensity is retained. An important addition is **thermal persistence**: if a cell receives no input from the scattering process in the row below, it maintains its previous intensity without any loss. Adding a decay to these persistent cells is, of course, also possible. Allowing cells to retain their local thermal history, rather than filling every unvisited cell from the row below, gives the flames a more convincing flickering structure.
 
-<!-- Insert GIF of doom_update1() here. -->
+![Vectorized fire simulation](https://media.githubusercontent.com/media/aamodatre/doom-fire-sim/main/figures/doom_fire_fps30.0_s15_L125.gif)
 
 The resulting model is closer to DOOM in appearance, while retaining its own evolution rules. The lateral scattering is best understood as stochastic advection or dispersal, rather than physical thermal diffusion driven by temperature gradients.
 
@@ -34,7 +34,7 @@ This final variant (`doom_update2()`) follows the [documented DOOM-style algorit
 
 The implementation retains clamped horizontal boundaries, rather than reproducing the exact edge behaviour of the original flattened-array algorithm.
 
-<!-- Insert GIF of doom_update2() here. -->
+![Sequential fire simulation](https://media.githubusercontent.com/media/aamodatre/doom-fire-sim/main/figures/doom_fire_fps30.0_s36_L125.gif)
 
 ### 3.1. Comparing the vectorized and sequential models at larger scales
 
@@ -42,7 +42,9 @@ Unlike the sequential model, the vectorized version preferentially preserves hig
 
 Interestingly, at smaller canvas sizes the two models can appear visually similar, while their distinct evolution rules become more apparent on larger canvases. Differences in scattering distributions and update order may also contribute to this behaviour.
 
-<!-- Insert side-by-side comparison of the two models on a larger canvas here. -->
+| Vectorized model | Sequential model |
+| --- | --- |
+| ![Vectorized flames on the larger canvas](https://media.githubusercontent.com/media/aamodatre/doom-fire-sim/main/figures/doom_fire_fps30.0_s36_L400_d1.gif) | ![Sequential flames on the larger canvas](https://media.githubusercontent.com/media/aamodatre/doom-fire-sim/main/figures/doom_fire_fps30.0_s36_L400_d2.gif) |
 
 ## 4. A small numerical comparison
 
